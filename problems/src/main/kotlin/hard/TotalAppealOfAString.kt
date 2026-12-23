@@ -1,6 +1,6 @@
 package hard
 
-import java.util.Arrays
+import java.util.*
 
 /**
  * The appeal of a string is the number of distinct characters found in the string.
@@ -14,7 +14,7 @@ import java.util.Arrays
  * [URL](https://leetcode.com/problems/total-appeal-of-a-string/)
  */
 object TotalAppealOfAString {
-    fun appealSum(s: String): Long {
+    fun appealSumNaive(s: String): Long {
         var result = s.length.toLong()
 
         val counts = IntArray(26)
@@ -50,6 +50,18 @@ object TotalAppealOfAString {
             result += diffChars
         }
 
+        return result
+    }
+
+    fun appealSumOptimized(s: String): Long {
+        val last = IntArray(26) { -1 }
+        val n = s.length
+        var result = 0L
+        for (i in 0..<n) {
+            val c = s[i] - 'a'
+            result += (i - last[c]).toLong() * (n - i)
+            last[c] = i
+        }
         return result
     }
 }
