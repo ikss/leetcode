@@ -7,7 +7,7 @@ class MaximumAlternatingSumOfSquaresTest {
     @Test
     fun test1() {
         val nums = intArrayOf(1, 2, 3)
-        val expected = 12
+        val expected = 12L
 
         assertEquals(expected, MaximumAlternatingSumOfSquares.maxAlternatingSum(nums))
     }
@@ -15,7 +15,7 @@ class MaximumAlternatingSumOfSquaresTest {
     @Test
     fun test2() {
         val nums = intArrayOf(1, -1, 2, -2, 3, -3)
-        val expected = 12
+        val expected = 16L
 
         assertEquals(expected, MaximumAlternatingSumOfSquares.maxAlternatingSum(nums))
     }
