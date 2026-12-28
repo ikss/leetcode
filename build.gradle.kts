@@ -8,7 +8,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     // Apply the Kotlin JVM plugin to add support for Kotlin.
-    id("org.jetbrains.kotlin.jvm") version "2.4.10"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
 }
 
 allprojects {
@@ -19,13 +19,13 @@ allprojects {
     }
 
     tasks.withType(JavaCompile::class).all {
-        sourceCompatibility = "26"
-        targetCompatibility = "26"
+        sourceCompatibility = "27"
+        targetCompatibility = "27"
     }
 
     tasks.withType(KotlinCompile::class).all {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_26)
+            jvmTarget.set(JvmTarget.JVM_27)
         }
     }
 
